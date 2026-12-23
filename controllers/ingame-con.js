@@ -662,11 +662,10 @@ const getLDdata = async (req, res) => {
   db.getConnection(async (err, connection) => {
     var sqlSearch = "SELECT * FROM leaderboard";
     if (region != 0) {
-      sqlSearch =
-        "SELECT * FROM leaderboard WHERE region =" + region ;
+      sqlSearch = "SELECT * FROM leaderboard WHERE region = ?";
     }
     if (err) throw err;
-    const search_query = mysql.format(sqlSearch);
+    const search_query = mysql.format(sqlSearch, [region]);
     await connection.query(search_query, async (err, result) => {
       if (err) throw err;
       console.log("Search Results - Leaderboard");

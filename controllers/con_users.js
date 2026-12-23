@@ -16,16 +16,13 @@ const regUser = async (req, res) => {
     const sqlSearch = "SELECT * FROM users WHERE username = ?";
     const search_query = mysql.format(sqlSearch, [user]);
     const sqlInsert =
-      "INSERT INTO users ( username, email, password, region) VALUES ( '" +
-      user +
-      "','" +
-      email +
-      "','" +
-      hashedPassword +
-      "','" +
-      region +
-      "');";
-    const insert_query = mysql.format(sqlInsert, [user, hashedPassword]);
+      "INSERT INTO users (username, email, password, region) VALUES (?, ?, ?, ?)";
+    const insert_query = mysql.format(sqlInsert, [
+      user,
+      email,
+      hashedPassword,
+      region,
+    ]);
     await connection.query(search_query, async (err, result) => {
       if (err) throw err;
       console.log("------> Search Results");
@@ -78,8 +75,6 @@ const loginUser = async (req, res) => {
           res.sendStatus(404);
         } else {
           const hashedPassword = result[0].password;
-          console.log(hashedPassword);
-          console.log(logPassword);
           //get the hashedPassword from result
 
           var verify = await bcrypt.compare(logPassword, hashedPassword);

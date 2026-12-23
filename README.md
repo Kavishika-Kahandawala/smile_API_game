@@ -24,3 +24,8 @@ Made as a assessment for a University Final year project. The Main API used as t
 - Postman
 - Wampserver
 
+## Running it locally
+
+1. Run `npm install`.
+2. Copy `.env.example` to `.env` and add your own `JWT_SECRET` (the file shows how to make one).
+3. Start MySQL with the `smile_game` database, then run `npm start`.

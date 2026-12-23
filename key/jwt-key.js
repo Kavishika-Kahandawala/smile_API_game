@@ -1,4 +1,13 @@
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, "../.env") });
 
-const jwt_secret='ec4624ff8109c95976f8a1fa61fd638cb9c5c7d94c2e62d4070d134b3cfbab3d8cbb92c43a6481246d92efdea2e3922f8796a72ff80df0495467dea4862597c5'
+// The key that signs login tokens. It lives in .env, never in the code.
+const jwt_secret = process.env.JWT_SECRET;
 
-module.exports=jwt_secret;
+if (!jwt_secret) {
+  throw new Error(
+    "JWT_SECRET is missing. Copy .env.example to .env and add a long random key."
+  );
+}
+
+module.exports = jwt_secret;
